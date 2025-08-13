@@ -1,0 +1,26 @@
+
+* Overview 
+This GitHub Action workflow automates packaging and releasing Helm charts to GitHub Pages. The charts are stored in the =helm/aiv= directory of the repository.
+
+** Workflow Files
+- =helm-release.yml=
+
+** Workflow Triggers
+The workflow triggers under the following conditions:
+1. *Branch Push*: Pushing to the =feat/helm= or =main= branch, specifically for files under the =helm/aiv/**= directory.
+2. *Release Event*: When a release is published (=release= event).
+3. *Manual Trigger*: Using the =workflow_dispatch= option.
+
+** Steps in the Workflow
+1. *Checkout Code*: Downloads the repository for build purposes.
+2. *Install Helm*: Installs the version of Helm specified as an environment variable.
+3. *Package Chart*:
+   - Packages the chart located in =helm/aiv=.
+   - Updates the Helm repository index.
+4. *Setup Pages*: Prepares deployment to GitHub Pages.
+5. *Upload Artifact*: Uploads the Helm chart and repository index to GitHub Pages.
+
+* Steps to Release the Helm Chart
+1. *Create/Update Chart*: Update Helm charts in the =helm/aiv= directory.
+2. *Push Changes*: Push changes to the =feat/helm= or =main= branch.
+3. *Manual Trigger* (Optional): Manually trigger the workflow using GitHub’s Action interface.
