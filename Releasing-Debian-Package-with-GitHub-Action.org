@@ -22,8 +22,15 @@ This workflow triggers when:
    - Copies =run.jar= to the current working directory and removes the temporary container.
 
 4. *Build Debian Package*:
-   - Builds a Debian package for the extracted version using a clean =debian:12= environment.
-5. *Release*:
+   - Runs a Docker container with the Debian base image to build the Debian package.
+   - Installs necessary dependencies (like =debhelper=).
+   - Executes the script =aiv-build-deb.sh= to create the Debian package.
+   - The generated package will be named =aiv_${VERSION}.deb=.
+5. *Create and Push Tag*:
+   - Checks if the tag =debian/${VERSION}= already exists.
+   - If it does not exist, it creates a new tag and pushes it to the remote repository.
+   - The tag is created with the name =debian/${VERSION}=, where =${VERSION}= is the version extracted from the changelog.
+6. *Release*:
    - Publishes the generated =.deb= file to the GitHub Release corresponding to the tag.
 
 * Steps to release Debian Package
