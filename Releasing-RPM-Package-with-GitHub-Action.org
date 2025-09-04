@@ -23,8 +23,8 @@ This workflow triggers when:
    - Creates a temporary container to extract =run.jar= from the image.
    - Copies =run.jar= to the current working directory and removes the temporary container.
 
-4. *Build Debian Package*:
-   - Runs a Docker container with the Rocky Linux base image to build the Debian package.
+4. *Build RPM Package*:
+   - Runs a Docker container with the Rocky Linux base image to build the RPM package.
    - Installs necessary dependencies
    - Executes the script =aiv-build-rpm.sh= to create the Debian package.
    - The generated package will be named =aiv-${VERSION}-${RELEASE}*.rpm=.
