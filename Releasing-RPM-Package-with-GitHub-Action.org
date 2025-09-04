@@ -1,0 +1,35 @@
+This GitHub Action workflow automates the process of building and publishing a RedHat package (.rpm) for your application.
+- Workflow Files: =rpm-release.yml=
+
+* How to release RPM Package?
+1. When you want to release a new version. Create the commit =!Release rpm= on =main= branch.
+2. Push the commit to Github repository.
+3. The workflow will automatically trigger, build the RPM package, and create a GitHub Release with the generated =.rpm= file.
+
+
+* Explanation
+** Workflow Triggers
+This workflow triggers when:
+- A commit is pushed to the =main= branch and match regex =!Release.*rpm=
+
+** Steps in the Workflow
+1. *Checkout Code*: Clone the repository.
+2. *Get version and create release number*: 
+   - Extracts the version from docker-compose, then store to =VERSION= variable
+   - Check tag to increase the release number if exist previous release on the =VERSION=
+
+3. *Get run.jar from Docker image*:
+   - Pulls the Docker image =aivhub/aiv:${VERSION}=.
+   - Creates a temporary container to extract =run.jar= from the image.
+   - Copies =run.jar= to the current working directory and removes the temporary container.
+
+4. *Build Debian Package*:
+   - Runs a Docker container with the Rocky Linux base image to build the Debian package.
+   - Installs necessary dependencies
+   - Executes the script =aiv-build-rpm.sh= to create the Debian package.
+   - The generated package will be named =aiv-${VERSION}-${RELEASE}*.rpm=.
+5. *Create and Push Tag*:
+   - Create tag =rpm/${VERSION}-${RELEASE}= and push.
+6. *Release*:
+   - Publishes the generated =.rpm= file to the GitHub Release corresponding to the tag.
+
