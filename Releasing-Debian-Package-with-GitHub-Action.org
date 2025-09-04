@@ -10,7 +10,7 @@ This GitHub Action workflow automates the process of building and publishing a D
 * Explanation
 ** Workflow Triggers
 This workflow triggers when:
-- A commit is pushed to the =main= branch and match regex `!Release.*deb`
+- A commit is pushed to the =main= branch and match regex =!Release.*deb=
 
 ** Steps in the Workflow
 1. *Checkout Code*: Clone the repository.
