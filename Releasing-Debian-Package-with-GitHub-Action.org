@@ -1,23 +1,25 @@
-* Overview
 This GitHub Action workflow automates the process of building and publishing a Debian package (.deb) for your application.
+- Workflow Files: =deb-release.yml=
 
-** Workflow Files
-- =debian-release.yml=
+* How to release Debian Package?
+1. When you want to release a new version. Create the commit =!Release deb= on =main= branch.
+2. Push the commit to Github repository.
+3. The workflow will automatically trigger, build the Debian package, and create a GitHub Release with the generated =.deb= file.
 
+
+* Explanation
 ** Workflow Triggers
 This workflow triggers when:
-- A commit is pushed to the =main= branch.
-- And the =debian/changelog= file is modified.
+- A commit is pushed to the =main= branch and match regex `!Release.*deb`
 
 ** Steps in the Workflow
 1. *Checkout Code*: Clone the repository.
-2. *Parse Version*: Extracts the version from the =debian/changelog= file.
-   - The version is expected to be in the format =aiv (version)=, e.g., =aiv (6.3.8)=.
-   - The version is stored in the environment variable =VERSION=.
-        - If the version is in the format =6.3.8-1=, it will extract =6.3.8= as the image version.
-        - If the version is in the format =6.3.8=, it will use it directly.
+2. *Get version and create release number*: 
+   - Extracts the version from docker-compose, then store to =VERSION= variable
+   - Check tag to increase the release number if exist previous release on the =VERSION=
+
 3. *Get run.jar from Docker image*:
-   - Pulls the Docker image =jits023/aiv:${VERSION}=.
+   - Pulls the Docker image =aivhub/aiv:${VERSION}=.
    - Creates a temporary container to extract =run.jar= from the image.
    - Copies =run.jar= to the current working directory and removes the temporary container.
 
@@ -27,16 +29,7 @@ This workflow triggers when:
    - Executes the script =aiv-build-deb.sh= to create the Debian package.
    - The generated package will be named =aiv_${VERSION}.deb=.
 5. *Create and Push Tag*:
-   - Checks if the tag =debian/${VERSION}= already exists.
-   - If it does not exist, it creates a new tag and pushes it to the remote repository.
-   - The tag is created with the name =debian/${VERSION}=, where =${VERSION}= is the version extracted from the changelog.
+   - Create tag =deb/${VERSION}-${RELEASE}= and push.
 6. *Release*:
    - Publishes the generated =.deb= file to the GitHub Release corresponding to the tag.
-
-* Steps to release Debian Package
-1. When you want to release a new version, update the =debian/changelog= file with the new version.
-   - The format should be =aiv (version)=, e.g., =aiv (6.3.8)=.
-2. Commit the changes to the =main= branch.
-
-3. The workflow will automatically trigger, build the Debian package, and create a GitHub Release with the generated =.deb= file.
 
