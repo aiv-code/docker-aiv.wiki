@@ -1,7 +1,11 @@
-
-* Overview 
 This GitHub Action workflow automates packaging and releasing Helm charts to GitHub Pages. The charts are stored in the =helm/aiv= directory of the repository.
 
+* How to Release the Helm Chart?
+1. *Create/Update Chart*: Update Helm charts in the =helm/aiv= directory.
+2. *Push Changes*: Push changes to the =feat/helm= or =main= branch.
+3. *Manual Trigger* (Optional): Manually trigger the workflow using GitHub’s Action interface.
+
+* Explanation
 ** Workflow Files
 - =helm-release.yml=
 
@@ -20,7 +24,4 @@ The workflow triggers under the following conditions:
 4. *Setup Pages*: Prepares deployment to GitHub Pages.
 5. *Upload Artifact*: Uploads the Helm chart and repository index to GitHub Pages.
 
-* Steps to Release the Helm Chart
-1. *Create/Update Chart*: Update Helm charts in the =helm/aiv= directory.
-2. *Push Changes*: Push changes to the =feat/helm= or =main= branch.
-3. *Manual Trigger* (Optional): Manually trigger the workflow using GitHub’s Action interface.
+
